@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Studies Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css?v=1">
+    <link rel="stylesheet" href="studies.css?v=1">
+    <script src="studies.js?v=1" defer></script>
+    <script src="app.js?v=1" defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Studies Hub</h2>
+                <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Focus Space</h3>
+                    <a href="#study-dashboard" class="nav-link" data-path="study-dashboard">Study Dashboard</a>
+                    <a href="#pomodoro" class="nav-link" data-path="pomodoro">Pomodoro Tracker</a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>IIT JEE Practice</h3>
+                    <a href="#study-materials" class="nav-link" data-path="study-materials">IITians Materials</a>
+                    <a href="#mock-tests" class="nav-link" data-path="mock-tests">JEE Mock Tests</a>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Favorites</h3>
+                    <a href="#bookmarks" class="nav-link" data-path="bookmarks">My Starred Items</a>
+                </div>
+                
+
+                <div style="margin-top: 40px; font-size: 12px; color: #64748b; line-height: 1.6;">
+                    <p style="margin: 0 0 4px 0;">&copy; 2026 JEE Studies Hub.</p>
+                    <p style="margin: 0;">Made for <span style="color: #6622ba;">Future IITians</span></p>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="background-blob"></div>
+            
+            <!-- Mobile Header Bar -->
+            <div class="mobile-header">
+                <button class="menu-toggle-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <span class="mobile-title">Studies Hub</span>
+            </div>
+            
+            <!-- Top Auth Navigation -->
+            <div class="top-auth-nav">
+                <div id="unauthSection" style="display: none;">
+                    <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+                    <button class="btn btn-primary" style="background: #6622ba;" onclick="openModal('registerModal')">Sign Up</button>
+                </div>
+                <div id="authSection" style="display: none;" onclick="openModal('profileModal')">
+                    <img id="navProfilePic" src="" alt="Profile" class="nav-avatar">
+                    <span id="navUserName" class="nav-username"></span>
+                </div>
+            </div>
+
+            <div id="content-container">
+                <!-- Content injected via JS -->
+            </div>
+
+            <!-- Site Footer -->
+            <footer class="site-footer">
+                <div class="site-footer-inner">
+                    <p>All study resources provided are compiled for offline personal preparation only. If you are the owner of any material and wish to request removal, please contact support.</p>
+                    <p class="site-footer-copy">Copyright &copy; JEE Studies Hub 2026. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal auth-modal">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <div class="auth-modal-header">
+                <h3 class="auth-title">Welcome back</h3>
+                <p class="auth-subtitle">Sign in to your local account to sync stats</p>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" class="form-control" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter password">
+            </div>
+            <div id="loginError" class="error-msg"></div>
+            <button class="btn btn-primary" style="width: 100%; background: #6622ba; padding: 12px; margin-top: 10px;" id="loginBtn" onclick="handleLogin()">Sign In</button>
+            <p class="auth-switch" style="margin-top: 16px; text-align: center; font-size: 13px;">Don't have an account? <a href="#" onclick="openModal('registerModal')">Create one</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal auth-modal">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <div class="auth-modal-header">
+                <h3 class="auth-title">Create Account</h3>
+                <p class="auth-subtitle">Sign up to log your study planner targets</p>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" class="form-control" placeholder="Full name">
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="regUsername" class="form-control" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" class="form-control" placeholder="Create password">
+            </div>
+            <div id="regError" class="error-msg"></div>
+            <button class="btn btn-primary" style="width: 100%; background: #6622ba; padding: 12px; margin-top: 10px;" id="registerBtn" onclick="handleRegister()">Create Account</button>
+            <p class="auth-switch" style="margin-top: 16px; text-align: center; font-size: 13px;">Already have an account? <a href="#" onclick="openModal('loginModal')">Sign in</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal" style="max-width: 440px; padding: 24px;">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <h3 style="margin-bottom: 20px; font-size: 20px;">Your Profile</h3>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profName" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="profUsername" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="profEmail" class="form-control">
+            </div>
+            <div id="profError" class="error-msg"></div>
+            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                <button class="btn btn-outline" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.2);" onclick="handleLogout()">Logout</button>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+                    <button class="btn btn-primary" style="background: #6622ba;" onclick="handleProfileUpdate()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
